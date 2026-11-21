@@ -1,0 +1,11 @@
+scratchpad.txt
+output.md
+downloads/
+.venv
+__pycache__/
+.DS_Store
+.env
+parliamentary_agent_solved.py
+research_summary.md
+parliamentary_report_2026.md
+transcript.md
