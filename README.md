@@ -80,3 +80,7 @@ Fill out the missing `#TODO` sections.
 
 #### Solutions
 The solutions are present in the files `parliamentary_agent_solved.py` and `tools_solved.py` for your reference
+
+#### Parliament API Key
+We used fixed data for this exercise for the parliamentary agent. However, 
+the parliamentary data can also be accessed by creating an API key by following the [API Guidelines for access](https://ws.parl.ch/doc/api-guidelines.html) which is more suited for large scale data extraction that using a browser agent and automation. 
