@@ -7,6 +7,7 @@ from openai import OpenAI
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 OUTPUT = ROOT / "downloads"
+REPORT_OUTPUT = ROOT / "outputs"
 READABLE_FOLDERS = {
     "parliamentary_motions": ROOT / "parliamentary_motions",
 }
@@ -27,14 +28,17 @@ model = OpenAIServerModel(
 
 @tool
 def save_output_as_markdown(content: str, filename: str = "output.md") -> str:
-    """Save the task output to output.md.
+    """Save the task output as a Markdown file in the outputs folder.
 
     Args:
         content: The full Markdown report, with filenames as evidence.
-        filename: The name of the Markdown file to save the content to.
+        filename: The name of the Markdown file, without a folder path.
     """
     print("[TOOL] save_output_as_markdown")
-    destination = ROOT / filename
+    if not filename or filename in {".", ".."} or Path(filename).name != filename:
+        raise ValueError("filename must be a file name without a folder path")
+    REPORT_OUTPUT.mkdir(exist_ok=True)
+    destination = REPORT_OUTPUT / filename
     destination.write_text(content, encoding="utf-8")
     return f"Saved to {destination}"
 

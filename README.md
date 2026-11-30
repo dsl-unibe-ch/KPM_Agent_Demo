@@ -38,6 +38,8 @@ Agents act autonomously using the tools and credentials you provide; review thei
 An agent needs a description of the task and access to tools. 
 In this repository, each agent file has two important parts - `ToolCallingAgent` and `agent.run()`. The `ToolCallingAgent` keeps track of all the tools and the agent configuration (such as the underlying model and maximum number of steps the agent can take). The tools themselves are described in `tools.py`. The function call `agent.run` contains the prompt describing the task which the agent must perform.
 
+Reports and transcripts saved by the agents are written to `outputs/`, which is created automatically. Downloaded media remains in `downloads/`.
+
 ### Research Agent
 The Research Agent browses the UniBE [Boris Portal](https://boris-portal.unibe.ch/home), selects projects and summarizes them. To run the agent, use
 
@@ -50,6 +52,8 @@ python research_agent.py
 *What steps follow?*
 
 *Did it succeed? If not, What went wrong?*
+
+DSpace Cris [Link](https://wiki.lyrasis.org/spaces/DSPACECRIS/overview)
 
 ### Transcribe Agent
 The transcribe agent accepts a given URL from [SRF](https://www.srf.ch) and downloads and transcribes the first 45 secons of the video. To run the agent, use
@@ -72,4 +76,7 @@ Fill out the missing `#TODO` sections.
 *The `translate_to_english` and `save_output_as_markdown` tools are already implemented.*
 
 
-**Note:** This sample deliberately offers only read-only access to a certain folder and write access to one fixed output file, rather than unrestricted shell execution.
+**Note:** This sample deliberately offers only read-only access to a certain folder and saves reports in the `outputs/` folder, rather than offering unrestricted shell execution.
+
+#### Solutions
+The solutions are present in the files `parliamentary_agent_solved.py` and `tools_solved.py` for your reference
